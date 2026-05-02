@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>✨ 二次元表情包 · 无限收藏馆 ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Poppins', 'Noto Sans', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fce4ec 0%, #f3e5f5 40%, #e8eaf6 100%);
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+
+        body::before {
+            content: "😜";
+            font-size: 120px;
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(-15deg);
+            z-index: 0;
+        }
+
+        body::after {
+            content: "🤣";
+            font-size: 100px;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeDown 0.6s ease;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #b3428c, #6a4e9b, #3f7cac);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 span {
+            font-size: 2.5rem;
+        }
+
+        .sub {
+            color: #6b4e71;
+            margin-top: 10px;
+            font-weight: 500;
+            background: rgba(255,255,240,0.6);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .upload-area {
+            background: rgba(255, 248, 245, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.6) inset;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,215,245,0.6);
+        }
+
+        .upload-panel {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .upload-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-section {
+            margin-bottom: 2rem;
+            background: rgba(245, 235, 250, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 80px;
+            padding: 0.6rem 0.6rem 0.6rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            border: 1px solid rgba(255, 210, 230, 0.9);
+            transition: all 0.2s;
+        }
+
+        .search-wrapper {
+            flex: 3;
+            min-width: 180px;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 250, 252, 0.8);
+            border-radius: 60px;
+            padding: 0 0.8rem;
+            gap: 8px;
+            border: 1px solid #ffcae2;
+            transition: 0.2s;
+        }
+
+        .search-wrapper:focus-within {
+            border-color: #e591b5;
+            box-shadow: 0 0 0 3px rgba(229, 145, 181, 0.2);
+        }
+
+        .search-icon {
+            font-size: 1.2rem;
+            color: #bd81a0;
+        }
+
+        #searchInput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 0;
+            font-size: 0.95rem;
+            outline: none;
+            color: #3e2a36;
+            font-weight: 500;
+        }
+
+        #searchInput::placeholder {
+            color: #bf95ae;
+            font-weight: 400;
+        }
+
+        .search-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-search-clear {
+            background: #feeef6;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            color: #a75981;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+            border: 1px solid #ffcbdf;
+        }
+
+        .btn-search-clear:hover {
+            background: #ffe2f0;
+            transform: translateY(-2px);
+        }
+
+        .search-count {
+            font-size: 0.75rem;
+            background: rgba(255,225,240,0.7);
+            border-radius: 30px;
+            padding: 5px 12px;
+            color: #9a5a7a;
+            font-weight: 500;
+        }
+
+        .btn {
+            border: none;
+            background: #fff0f7;
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #a53f7c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,205,230,0.8);
+        }
+
+        .btn-primary {
+            background: linear-gradient(115deg, #ff9bc0, #c779b0);
+            color: white;
+            box-shadow: 0 6px 14px rgba(192, 90, 140, 0.3);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.02);
+            box-shadow: 0 12px 20px rgba(192, 90, 140, 0.4);
+        }
+
+        .btn-outline {
+            background: rgba(255,245,250,0.8);
+            border: 1px solid #ffb7d2;
+            color: #bc6f9c;
+        }
+
+        .btn-outline:hover {
+            background: #ffeef4;
+            transform: translateY(-2px);
+            border-color: #f28fbb;
+        }
+
+        .info-badge {
+            background: #f5e6f0cc;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #825e74;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .card {
+            background: rgba(255, 250, 252, 0.9);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255, 220, 240, 0.7);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(110, 50, 90, 0.25);
+            background: rgba(255, 252, 254, 0.96);
+            border-color: #ffc0e0;
+        }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            background: #f9eef3;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.02);
+        }
+
+        .card-info {
+            padding: 1.1rem 1rem 1.2rem;
+            background: inherit;
+        }
+
+        .filename {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #4f2e42;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+            letter-spacing: -0.2px;
+        }
+
+        .file-meta {
+            font-size: 0.7rem;
+            color: #b2809c;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .icon-btn {
+            background: #fdeef5;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #9b5e7a;
+            border: 1px solid #ffe0ed;
+        }
+
+        .icon-btn.download {
+            background: #eef5ff;
+            color: #5779a5;
+        }
+
+        .icon-btn.delete {
+            background: #fff0f0;
+            color: #c26868;
+        }
+
+        .icon-btn:hover {
+            transform: scale(0.96);
+            filter: brightness(0.96);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: rgba(250, 242, 247, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 64px;
+            margin-top: 2rem;
+            color: #a4728b;
+        }
+
+        .empty-state .emoji-big {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c1e2be6;
+            backdrop-filter: blur(20px);
+            color: #ffeef4;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.2rem;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .upload-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-section {
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 32px;
+                padding: 1rem;
+            }
+            .search-wrapper {
+                width: 100%;
+            }
+            .search-actions {
+                justify-content: flex-end;
+            }
+            .gallery {
+                gap: 1rem;
+            }
+            .toast-msg {
+                white-space: normal;
+                text-align: center;
+                max-width: 85vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>
+            <span>😜</span> 二次元表情包 · 无限收藏馆 <span>🤣</span>
+        </h1>
+        <div class="sub">✧ 无限制上传 · 智能搜索 · 密码保护删除 ✧</div>
+    </div>
+
+    <div class="upload-area">
+        <div class="upload-panel">
+            <div class="upload-buttons">
+                <label class="btn btn-primary" tabindex="0">
+                    📤 上传表情包 (无限制)
+                    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif" multiple style="display: none;">
+                </label>
+                <button id="clearAllBtn" class="btn btn-outline">🗑️ 清空全部 (需密码)</button>
+            </div>
+            <div class="info-badge">
+                💡 支持 JPG/PNG/WEBP/GIF | 无数量/大小限制 | 删除需要密码(5134)
+            </div>
+        </div>
+    </div>
+
+    <!-- 搜索区域 -->
+    <div class="search-section">
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="搜索表情包名称... (例如: 猫猫, 生气, 滑稽)" autocomplete="off">
+        </div>
+        <div class="search-actions">
+            <button id="clearSearchBtn" class="btn-search-clear">✨ 清空搜索</button>
+            <span id="searchResultCount" class="search-count">😝 共 0 张</span>
+        </div>
+    </div>
+
+    <div id="galleryContainer" class="gallery">
+        <!-- 动态卡片会渲染在此 -->
+    </div>
+</div>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+    // ---------- IndexedDB 无限制存储 ----------
+    const DB_NAME = 'AnimeEmojiDB';
+    const STORE_NAME = 'emojis';
+    const DB_VERSION = 1;
+    const DELETE_PASSWORD = '5134';   // 删除密码
+
+    let db = null;
+    let allImages = [];      // 原始全量数据（按时间倒序）
+    let currentFiltered = []; // 当前展示（搜索过滤后）
+    let currentKeyword = '';   // 当前搜索关键字
+
+    // DOM 元素
+    const galleryContainer = document.getElementById('galleryContainer');
+    const fileInput = document.getElementById('fileInput');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchResultCount = document.getElementById('searchResultCount');
+    const toastEl = document.getElementById('toastMsg');
+
+    // 辅助: 显示消息
+    let toastTimer = null;
+    function showMessage(text, isError = false) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastEl.style.opacity = '1';
+        toastEl.style.backgroundColor = isError ? '#a1263fb3' : '#2c1e2be6';
+        toastEl.textContent = text;
+        toastTimer = setTimeout(() => {
+            toastEl.style.opacity = '0';
+        }, 2200);
+    }
+
+    // 密码验证通用函数
+    function verifyPassword() {
+        const pwd = prompt('🔐 请输入删除密码：');
+        if (pwd === DELETE_PASSWORD) {
+            return true;
+        } else if (pwd === null) {
+            return false;
+        } else {
+            showMessage('密码错误，删除操作已取消', true);
+            return false;
+        }
+    }
+
+    function formatFileSize(bytes) {
+        if (!bytes && bytes !== 0) return '未知';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB';
+    }
+
+    function formatTime(timestamp) {
+        if (!timestamp) return '未知';
+        const date = new Date(timestamp);
+        return `${date.getMonth()+1}/${date.getDate()} ${date.getHours().toString().padStart(2,'0')}:${date.getMinutes().toString().padStart(2,'0')}`;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // 根据关键字过滤 (基于文件名)
+    function filterImagesByKeyword(keyword) {
+        if (!keyword.trim()) {
+            return [...allImages];
+        }
+        const lowerKeyword = keyword.trim().toLowerCase();
+        return allImages.filter(img => img.name && img.name.toLowerCase().includes(lowerKeyword));
+    }
+
+    function applySearchAndRender() {
+        currentKeyword = searchInput.value;
+        const filtered = filterImagesByKeyword(currentKeyword);
+        currentFiltered = filtered;
+        const count = filtered.length;
+        const total = allImages.length;
+        if (currentKeyword.trim() === "") {
+            searchResultCount.innerHTML = `😝 共 ${total} 张`;
+        } else {
+            searchResultCount.innerHTML = `🔍 找到 ${count} / ${total} 张`;
+        }
+        renderGalleryFromArray(currentFiltered);
+    }
+
+    function renderGalleryFromArray(imagesArray) {
+        if (!galleryContainer) return;
+        if (!imagesArray.length) {
+            const keywordMsg = currentKeyword.trim() ? `没有找到关于“${escapeHtml(currentKeyword)}”的表情包` : "还没有表情包呢~ 快上传二次元萌图吧！";
+            galleryContainer.innerHTML = `
+                <div class="empty-state">
+                    <div class="emoji-big">${currentKeyword.trim() ? "🔎😭" : "😜📦"}</div>
+                    <p>${keywordMsg}</p>
+                    <p style="font-size:0.8rem; margin-top:8px;">✨ 无限制上传，尽情收藏表情包 ✨</p>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        for (const item of imagesArray) {
+            const fileSizeText = formatFileSize(item.size);
+            const safeName = escapeHtml(item.name) || '二次元表情';
+            html += `
+                <div class="card" data-id="${item.id}">
+                    <img class="card-img" src="${item.dataURL}" alt="表情包" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23f3cfdf%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%23985c7a%22%3E%F0%9F%98%9C%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                    <div class="card-info">
+                        <div class="filename" title="${safeName}">${safeName}</div>
+                        <div class="file-meta">
+                            <span>📎 ${fileSizeText}</span>
+                            <span>🕒 ${formatTime(item.timestamp)}</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="icon-btn download" data-id="${item.id}" data-name="${escapeHtml(item.name)}">💾 下载</button>
+                            <button class="icon-btn delete" data-id="${item.id}">🗑️ 删除</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        galleryContainer.innerHTML = html;
+        attachCardEvents();
+    }
+
+    function attachCardEvents() {
+        const downloadBtns = document.querySelectorAll('.icon-btn.download');
+        downloadBtns.forEach(btn => {
+            btn.removeEventListener('click', handleDownload);
+            btn.addEventListener('click', handleDownload);
+        });
+        const deleteBtns = document.querySelectorAll('.icon-btn.delete');
+        deleteBtns.forEach(btn => {
+            btn.removeEventListener('click', handleDelete);
+            btn.addEventListener('click', handleDelete);
+        });
+    }
+
+    function handleDownload(e) {
+        e.stopPropagation();
+        const btn = e.currentTarget;
+        const id = btn.getAttribute('data-id');
+        const originalName = btn.getAttribute('data-name') || 'emoji';
+        const targetItem = allImages.find(item => item.id == id);
+        if (!targetItem || !targetItem.dataURL) {
+            showMessage('表情包数据丢失，无法下载', true);
+            return;
+        }
+        downloadFromDataURL(targetItem.dataURL, originalName);
+        showMessage(`✨ 已保存: ${originalName}`);
+    }
+
+    async function handleDelete(e) {
+        e.stopPropagation();
+        const btn = e.currentTarget;
+        const id = btn.getAttribute('data-id');
+        
+        // 密码验证
+        if (!verifyPassword()) {
+            return; // 密码错误或取消
+        }
+        
+        const confirmDel = confirm('确定要删除这个表情包吗？😢');
+        if (!confirmDel) return;
+
+        try {
+            await deleteImageById(id);
+            await refreshAllImages();
+            searchInput.value = '';
+            currentKeyword = '';
+            applySearchAndRender();
+            showMessage(`🗑️ 已删除表情包`, false);
+        } catch (err) {
+            console.error(err);
+            showMessage('删除失败，请重试', true);
+        }
+    }
+
+    async function clearAllImages() {
+        if (allImages.length === 0) {
+            showMessage('😜 表情包库已经是空空的啦~');
+            return;
+        }
+        
+        // 密码验证
+        if (!verifyPassword()) {
+            return;
+        }
+        
+        const confirmAll = confirm('⚠️ 确定要清空所有表情包吗？(不可撤销)');
+        if (!confirmAll) return;
+        try {
+            await clearAllImagesDB();
+            await refreshAllImages();
+            searchInput.value = '';
+            currentKeyword = '';
+            applySearchAndRender();
+            showMessage('✨ 所有表情包已离开，等待上新 ✨');
+        } catch (err) {
+            console.error(err);
+            showMessage('清空失败，请重试', true);
+        }
+    }
+
+    // ---------- IndexedDB 操作 ----------
+    function initDB() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            request.onerror = (event) => {
+                console.error('IndexedDB 打开失败', event);
+                reject(new Error('无法初始化本地数据库，请检查浏览器设置'));
+            };
+            request.onsuccess = (event) => {
+                db = event.target.result;
+                db.onerror = (err) => console.warn('DB error:', err);
+                resolve(db);
+            };
+            request.onupgradeneeded = (event) => {
+                const dbRef = event.target.result;
+                if (!dbRef.objectStoreNames.contains(STORE_NAME)) {
+                    const store = dbRef.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                    store.createIndex('timestamp', 'timestamp', { unique: false });
+                }
+            };
+        });
+    }
+
+    async function getAllImagesFromDB() {
+        if (!db) return [];
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([STORE_NAME], 'readonly');
+            const store = transaction.objectStore(STORE_NAME);
+            const index = store.index('timestamp');
+            const request = index.openCursor(null, 'prev');
+            const results = [];
+            request.onsuccess = (event) => {
+                const cursor = event.target.result;
+                if (cursor) {
+                    results.push(cursor.value);
+                    cursor.continue();
+                } else {
+                    resolve(results);
+                }
+            };
+            request.onerror = (e) => reject(e);
+        });
+    }
+
+    async function addImageRecord(record) {
+        if (!db) throw new Error('数据库未初始化');
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.add(record);
+            request.onsuccess = () => resolve(record.id);
+            request.onerror = (e) => reject(e);
+        });
+    }
+
+    async function deleteImageById(id) {
+        if (!db) throw new Error('数据库未初始化');
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.delete(id);
+            request.onsuccess = () => resolve();
+            request.onerror = (e) => reject(e);
+        });
+    }
+
+    async function clearAllImagesDB() {
+        if (!db) throw new Error('数据库未初始化');
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction([STORE_NAME], 'readwrite');
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.clear();
+            request.onsuccess = () => resolve();
+            request.onerror = (e) => reject(e);
+        });
+    }
+
+    async function refreshAllImages() {
+        if (!db) return;
+        const items = await getAllImagesFromDB();
+        allImages = items;
+    }
+
+    async function loadAndRefreshDisplay() {
+        await refreshAllImages();
+        applySearchAndRender();
+    }
+
+    async function handleFiles(fileList) {
+        if (!fileList || fileList.length === 0) return;
+        if (!db) {
+            showMessage('数据库尚未准备好，请稍后重试', true);
+            return;
+        }
+        const filesArray = Array.from(fileList);
+        const imageFiles = filesArray.filter(file => file.type.startsWith('image/'));
+        if (imageFiles.length === 0) {
+            showMessage('所选文件没有图片格式，请上传jpg/png/webp/gif表情包', true);
+            return;
+        }
+
+        let successCount = 0;
+        let failCount = 0;
+
+        for (const file of imageFiles) {
+            try {
+                const dataURL = await readFileAsDataURL(file);
+                const newRecord = {
+                    id: Date.now() + '-' + Math.random().toString(36).substr(2, 10),
+                    name: file.name,
+                    dataURL: dataURL,
+                    size: file.size,
+                    timestamp: Date.now()
+                };
+                await addImageRecord(newRecord);
+                successCount++;
+            } catch (err) {
+                console.error(`上传失败 ${file.name}:`, err);
+                failCount++;
+                if (err.name === 'QuotaExceededError' || (err.target && err.target.error && err.target.error.name === 'QuotaExceededError')) {
+                    showMessage(`存储空间不足！请删除部分表情包后重试。`, true);
+                    break;
+                }
+            }
+        }
+
+        if (successCount > 0) {
+            await loadAndRefreshDisplay();
+            showMessage(`🎉 成功上传 ${successCount} 张表情包${failCount ? `，${failCount} 张失败` : ''}`);
+        } else if (failCount > 0) {
+            showMessage(`上传失败，请检查空间或文件`, true);
+        }
+        fileInput.value = '';
+    }
+
+    function readFileAsDataURL(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(new Error('文件读取失败'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function downloadFromDataURL(dataURL, filename) {
+        let ext = filename.split('.').pop().toLowerCase();
+        if (!['jpg','jpeg','png','webp','gif'].includes(ext)) {
+            const mime = dataURL.match(/^data:(image\/[\w+]+);base64,/)?.[1];
+            if (mime === 'image/jpeg') ext = 'jpg';
+            else if (mime === 'image/png') ext = 'png';
+            else if (mime === 'image/webp') ext = 'webp';
+            else if (mime === 'image/gif') ext = 'gif';
+            else ext = 'png';
+            if (!filename.includes('.')) filename = `${filename}.${ext}`;
+            else filename = filename.replace(/\.[^.]*$/, `.${ext}`);
+        }
+        try {
+            const a = document.createElement('a');
+            a.href = dataURL;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        } catch (err) {
+            showMessage('下载失败，请重试', true);
+        }
+    }
+
+    function bindEvents() {
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length) handleFiles(e.target.files);
+            fileInput.value = '';
+        });
+
+        const uploadArea = document.querySelector('.upload-area');
+        if (uploadArea) {
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.background = 'rgba(255,235,245,0.95)';
+                uploadArea.style.transform = 'scale(1.01)';
+            });
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.style.background = 'rgba(255, 248, 245, 0.85)';
+                uploadArea.style.transform = 'none';
+            });
+            uploadArea.addEventListener('drop', async (e) => {
+                e.preventDefault();
+                uploadArea.style.background = 'rgba(255, 248, 245, 0.85)';
+                uploadArea.style.transform = 'none';
+                const files = e.dataTransfer.files;
+                if (files && files.length) await handleFiles(files);
+                else showMessage('请拖拽表情包图片到此处~', false);
+            });
+        }
+
+        clearAllBtn.addEventListener('click', clearAllImages);
+        searchInput.addEventListener('input', () => applySearchAndRender());
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            applySearchAndRender();
+        });
+    }
+
+    async function startApp() {
+        try {
+            await initDB();
+            await refreshAllImages();
+            applySearchAndRender();
+            bindEvents();
+        } catch (err) {
+            console.error(err);
+            galleryContainer.innerHTML = `<div class="empty-state"><div class="emoji-big">💔</div><p>数据库初始化失败，请刷新重试或检查浏览器支持</p></div>`;
+            showMessage('无法启动表情包库，请使用现代浏览器', true);
+        }
+    }
+
+    startApp();
+</script>
+</body>
+</html>
